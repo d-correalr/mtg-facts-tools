@@ -2,6 +2,13 @@
 
 GitHub Pages es la opción elegida porque este sitio solo usa HTML, CSS y JavaScript. No requiere servidor, base de datos ni pagos mensuales.
 
+## Estado actual
+
+- Repositorio: `https://github.com/d-correalr/mtg-facts-tools`
+- Sitio público: `https://d-correalr.github.io/mtg-facts-tools/`
+- Fuente de Pages: rama `main`, carpeta `/ (root)`.
+- HTTPS obligatorio: activado.
+
 ## Primera publicación
 
 1. Iniciar sesión en GitHub y crear un repositorio público llamado `mtg-facts-tools`.

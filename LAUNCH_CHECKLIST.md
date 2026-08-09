@@ -16,7 +16,7 @@
 1. ~~URL del canal o perfil principal.~~ Configurada: `https://www.youtube.com/@MTG_Facts`.
 2. ~~Crear y confirmar el enlace de PayPal.~~ Configurado; falta la revisión humana de nombre, moneda e importe.
 3. Aprobación y URL del programa de afiliados.
-4. Crear el repositorio público para GitHub Pages.
+4. ~~Crear el repositorio público para GitHub Pages.~~ Publicado en `https://d-correalr.github.io/mtg-facts-tools/`.
 5. Analítica opcional y respetuosa de privacidad.
 
 ## Orden recomendado

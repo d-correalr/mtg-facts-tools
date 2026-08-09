@@ -25,7 +25,11 @@ El canal de YouTube ya está configurado como `creatorUrl` y el enlace de pago d
 
 ## Publicación
 
-La opción seleccionada es GitHub Pages: es gratuita para este sitio desde un repositorio público y no requiere servidor ni proceso de compilación. Ver `DEPLOY_GITHUB_PAGES.md`.
+El sitio está publicado mediante GitHub Pages en:
+
+`https://d-correalr.github.io/mtg-facts-tools/`
+
+GitHub Pages es gratuita para este sitio desde un repositorio público y no requiere servidor ni proceso de compilación. Ver `DEPLOY_GITHUB_PAGES.md`.
 
 ## Modelo de cálculo
 
