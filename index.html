@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculadora bilingüe y gratuita para preparar un deck de prerelease de 40 cartas.">
+  <meta name="theme-color" content="#0b0c10">
+  <title>MTG_Facts · Prerelease Deck Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="MTG Facts home"><span class="brand-mark" aria-hidden="true">M</span><span>MTG_FACTS</span></a>
+    <nav class="language-switcher" aria-label="Language">
+      <button type="button" class="language-button is-active" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="language-button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="kicker" data-i18n="heroKicker">UNA HERRAMIENTA GRATUITA DE MTG_FACTS</p>
+      <h1 data-i18n="heroTitle">Construye una primera versión jugable de tu deck de prerelease.</h1>
+      <p class="hero-copy" data-i18n="heroCopy">Introduce tu curva, criaturas y símbolos de color. Recibirás una base de tierras y alertas prácticas para revisar tus 40 cartas.</p>
+      <a class="primary-link" href="#planner" data-track="start_planner" data-i18n="heroAction">Calcular mi deck</a>
+    </section>
+
+    <section class="planner" id="planner" aria-labelledby="planner-title">
+      <div class="section-heading">
+        <div><p class="kicker" data-i18n="plannerKicker">PRERELEASE DE 40 CARTAS</p><h2 id="planner-title" data-i18n="plannerTitle">Deck Planner</h2></div>
+        <p class="section-note" data-i18n="plannerNote">Una guía inicial, no una orden de Gandalf.</p>
+      </div>
+
+      <div class="planner-layout">
+        <form class="planner-form" id="deck-form">
+          <fieldset>
+            <legend data-i18n="profileLegend">1. Perfil del deck</legend>
+            <label for="strategy" data-i18n="strategyLabel">Plan principal</label>
+            <select id="strategy" name="strategy">
+              <option value="aggressive" data-i18n="strategyAggressive">Agresivo</option>
+              <option value="balanced" selected data-i18n="strategyBalanced">Equilibrado</option>
+              <option value="value" data-i18n="strategyValue">Valor / juego largo</option>
+            </select>
+            <div class="input-grid two-columns">
+              <label><span data-i18n="creaturesLabel">Criaturas</span><input id="creatures" name="creatures" type="number" min="0" max="30" value="15" inputmode="numeric"></label>
+              <label><span data-i18n="interactionLabel">Removal / interacción</span><input id="interaction" name="interaction" type="number" min="0" max="20" value="5" inputmode="numeric"></label>
+            </div>
+            <p class="field-help" data-i18n="subsetHelp">Estas cantidades ya deben estar incluidas en la curva.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="curveLegend">2. Curva de maná</legend>
+            <p class="field-help" data-i18n="curveHelp">Cantidad de hechizos por valor de maná.</p>
+            <div class="input-grid curve-inputs">
+              <label><span>1</span><input id="mv1" name="mv1" type="number" min="0" max="20" value="2" inputmode="numeric"></label>
+              <label><span>2</span><input id="mv2" name="mv2" type="number" min="0" max="20" value="7" inputmode="numeric"></label>
+              <label><span>3</span><input id="mv3" name="mv3" type="number" min="0" max="20" value="6" inputmode="numeric"></label>
+              <label><span>4</span><input id="mv4" name="mv4" type="number" min="0" max="20" value="4" inputmode="numeric"></label>
+              <label><span>5</span><input id="mv5" name="mv5" type="number" min="0" max="20" value="2" inputmode="numeric"></label>
+              <label><span>6+</span><input id="mv6" name="mv6" type="number" min="0" max="20" value="2" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="colorsLegend">3. Demanda de colores</legend>
+            <p class="field-help" data-i18n="colorsHelp">Cuenta los símbolos de color en los costes de tus hechizos, no las cartas.</p>
+            <div class="input-grid color-inputs">
+              <label class="mana white"><span aria-label="White">W</span><input id="pipsW" name="pipsW" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+              <label class="mana blue"><span aria-label="Blue">U</span><input id="pipsU" name="pipsU" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+              <label class="mana black"><span aria-label="Black">B</span><input id="pipsB" name="pipsB" type="number" min="0" max="99" value="12" inputmode="numeric"></label>
+              <label class="mana red"><span aria-label="Red">R</span><input id="pipsR" name="pipsR" type="number" min="0" max="99" value="10" inputmode="numeric"></label>
+              <label class="mana green"><span aria-label="Green">G</span><input id="pipsG" name="pipsG" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+            </div>
+            <label class="fixer-field" for="fixers"><span data-i18n="fixersLabel">Tierras dobles o tierras que fijan color</span><input id="fixers" name="fixers" type="number" min="0" max="10" value="0" inputmode="numeric"></label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="secondary-button" type="reset" data-i18n="resetAction">Restablecer</button>
+            <button class="primary-button" type="submit" data-track="calculate_deck" data-i18n="calculateAction">Calcular deck</button>
+          </div>
+        </form>
+
+        <section class="results" id="results" aria-live="polite" aria-labelledby="results-title">
+          <div class="result-header">
+            <div><p class="kicker" data-i18n="resultsKicker">PRIMER BORRADOR</p><h2 id="results-title" data-i18n="resultsTitle">Tu recomendación</h2></div>
+            <span class="status" id="deck-status">40 / 40</span>
+          </div>
+          <div class="summary-grid">
+            <article><strong id="land-count">17</strong><span data-i18n="landsMetric">tierras</span></article>
+            <article><strong id="spell-count">23</strong><span data-i18n="spellsMetric">hechizos</span></article>
+            <article><strong id="average-mv">3.1</strong><span data-i18n="averageMetric">coste medio</span></article>
+          </div>
+          <div class="chart-block"><h3 data-i18n="curveChartTitle">Curva introducida</h3><div class="curve-chart" id="curve-chart" role="img" aria-label="Curva de maná del deck"></div></div>
+          <div class="sources-block"><h3 data-i18n="sourcesTitle">Punto de partida para tierras</h3><div class="source-list" id="source-list"></div><p class="field-help" data-i18n="sourcesHelp">Las tierras dobles cuentan como fuentes para cada color que producen. Ajusta después de revisar costes dobles y cartas tempranas.</p></div>
+          <div class="recommendations-block"><h3 data-i18n="checksTitle">Revisión rápida</h3><ul id="recommendations"></ul></div>
+          <button class="copy-button" type="button" id="copy-summary" data-track="copy_summary" data-i18n="copyAction">Copiar resumen</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="principles" aria-labelledby="principles-title">
+      <p class="kicker" data-i18n="principlesKicker">ANTES DE ENFUNDAR</p><h2 id="principles-title" data-i18n="principlesTitle">Tres recordatorios que ninguna calculadora debe olvidar</h2>
+      <div class="principles-grid">
+        <article><span>A</span><h3 data-i18n="principleOneTitle">Juega tus mejores cartas</h3><p data-i18n="principleOneCopy">La sinergia no rescata un deck lleno de cartas débiles.</p></article>
+        <article><span>B</span><h3 data-i18n="principleTwoTitle">Afecta la mesa temprano</h3><p data-i18n="principleTwoCopy">Los turnos dos y tres importan incluso en Sealed.</p></article>
+        <article><span>C</span><h3 data-i18n="principleThreeTitle">La base cambia con los costes</h3><p data-i18n="principleThreeCopy">Una carta de doble color temprano exige más fuentes que un splash tardío.</p></article>
+      </div>
+    </section>
+
+    <section class="support" id="support">
+      <div><p class="kicker" data-i18n="supportKicker">HECHO PARA JUGADORES</p><h2 data-i18n="supportTitle">La herramienta siempre será gratuita.</h2><p data-i18n="supportCopy">Si te ayudó, comparte tu curva y cuéntanos qué carta te sorprendió en el prerelease.</p></div>
+      <div class="support-actions" id="support-actions"></div>
+    </section>
+  </main>
+
+  <footer><p>© 2026 MTG_FACTS</p><p class="legal" data-i18n="legalCopy">MTG_Facts es contenido fan no oficial permitido bajo la Política de Fan Content. No está aprobado ni respaldado por Wizards. Esta herramienta no utiliza logos ni ilustraciones de cartas.</p></footer>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
